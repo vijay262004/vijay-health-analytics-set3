@@ -1,0 +1,51 @@
+-- SQL Health Queries Set 3
+
+-- Create patients table
+CREATE TABLE patients (
+name TEXT,
+age INTEGER,
+bmi REAL
+);
+
+-- Create treatments table
+CREATE TABLE treatments (
+patient_name TEXT,
+type TEXT
+);
+
+-- Insert patient data
+INSERT INTO patients VALUES
+('Vijay', 20, 22.5),
+('Ravi', 45, 27.8),
+('Anu', 30, 24.2),
+('Sneha', 50, 31.5),
+('Kiran', 28, 26.1);
+
+-- Insert treatment data
+INSERT INTO treatments VALUES
+('Vijay', 'Checkup'),
+('Ravi', 'Diabetes'),
+('Anu', 'Fever'),
+('Sneha', 'Heart'),
+('Kiran', 'Diabetes');
+
+-- Query 1: SELECT with WHERE
+SELECT *
+FROM patients
+WHERE age > 25;
+
+-- Query 2: JOIN query
+SELECT patients.name,
+patients.age,
+treatments.type
+FROM patients
+JOIN treatments
+ON patients.name = treatments.patient_name;
+
+-- Query 3: GROUP BY with AVG
+SELECT treatments.type,
+AVG(patients.age) AS average_age
+FROM patients
+JOIN treatments
+ON patients.name = treatments.patient_name
+GROUP BY treatments.type;
